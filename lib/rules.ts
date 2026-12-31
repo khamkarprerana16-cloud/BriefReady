@@ -29,7 +29,7 @@ export const DECISIONS = [
   { key: "pages", hint: /\b(pages?|posts?)\b/i, category: "deliverable", label: "Pages or items needed", pattern: /\b(\d+\s+(pages?|posts?|screens?|videos?)|home ?page|about page|contact page|landing page)\b/i, question: "Which pages or items do you need, and how many?" },
   { key: "content", hint: /\b(content|photos?|images?|logo)\b/i, category: "responsibility", label: "Who provides text and images", pattern: /\b(content|text|photos?|pictures?|images?|logo)\b.*\b(provide|send|give|share|write)|\b(provide|send|give|share|write)\w*\b.*\b(content|text|photos?|pictures?|images?|logo)\b/i, question: "Who will provide the text, photos and logo, and by when?" },
   { key: "budget", hint: /\b(budget|price|cost)\b/i, category: "constraint", label: "Budget", pattern: /(₹|\$|\brs\.?\s?\d|\binr\b|\bbudget\b|\brupees\b)/i, question: "What is your budget?" },
-  { key: "done", hint: /\b(done|approval|revisions?|completion)\b/i, category: "constraint", label: "Definition of done", pattern: /\b(approval|approve|sign[- ]?off|revisions?|done when|final delivery)\b/i, question: "How will we agree the work is finished, and how many rounds of changes are included?" },
+  { key: "done", hint: /\b(definition of done|approval|sign[- ]?off|revisions?)\b/i, category: "constraint", label: "Definition of done", pattern: /\b(approval|approve|sign[- ]?off|revisions?|done when|final delivery)\b/i, question: "How will we agree the work is finished, and how many rounds of changes are included?" },
 ] as const;
 
 export function findVague(text: string): { word: string; question: string }[] {

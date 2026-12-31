@@ -42,6 +42,25 @@ describe("conflicts", () => {
   });
 });
 
+describe("scope risk", () => {
+  it("warns when a simple site asks for ordering, payment and chat", () => {
+    const [c] = findConflicts("A simple site to order online, pay and chat with us");
+    expect(c.message).toContain("Scope risk");
+  });
+});
+
+describe("reply loop", () => {
+  it("clears a date clash once the client settles it", () => {
+    const request = "Need it within 2 weeks, actually before 10 January";
+    expect(finalise(null, request).conflicts).toHaveLength(1);
+    expect(finalise(null, request, "The deadline is 10 January").conflicts).toHaveLength(0);
+  });
+  it("still asks for a definition of done when only a completion date exists", () => {
+    const done: Point = point({ text: "Completion before 10 January", category: "date", quote: "before 10 January" });
+    expect(finalise([done], "Finish before 10 January").points.some((p) => p.id === "missing-done")).toBe(true);
+  });
+});
+
 describe("privacy", () => {
   it("hides phone numbers and emails but keeps prices", () => {
     expect(redact("Call 98765 43210 or a.b@test.com, budget ₹80000")).toBe("Call [phone hidden] or [email hidden], budget ₹80000");
